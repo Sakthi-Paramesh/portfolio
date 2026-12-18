@@ -2,21 +2,31 @@ import { useState } from 'react';
 import { Link } from 'react-scroll';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useScrollDirection, useActiveSection } from '../../hooks/usePortfolio';
-import { NAV_LINKS, PERSONAL } from '../../utils/data';
+import { NAV_LINKS } from '../../utils/data';
+import { ResumeModal } from '../Resume/Resume';
+import { triggerResumeDownload } from '../../utils/resume';
 
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [resumeOpen, setResumeOpen] = useState(false);
   const { direction, scrolled } = useScrollDirection();
   const sections = NAV_LINKS.map((l) => l.href);
   const active = useActiveSection(sections);
 
   const hidden = direction === 'down' && scrolled;
 
+  const handleResumeClick = () => {
+    setMenuOpen(false);
+    setResumeOpen(true);
+    triggerResumeDownload();
+  };
+
   return (
-    <motion.nav
-      className="fixed top-0 left-0 right-0 z-[9000]"
-      initial={{ y: 0 }}
-      animate={{ y: hidden ? '-100%' : 0 }}
+    <>
+      <motion.nav
+        className="fixed top-0 left-0 right-0 z-[9000]"
+        initial={{ y: 0 }}
+        animate={{ y: hidden ? '-100%' : 0 }}
       transition={{ duration: 0.4, ease: [0.4, 0, 0.2, 1] }}
     >
       <div
@@ -67,16 +77,16 @@ export default function Navbar() {
 
           {/* CTA */}
           <div className="hidden lg:flex items-center gap-3">
-            <a
-              href={PERSONAL.resumeUrl}
-              download
+            <button
+              type="button"
+              onClick={handleResumeClick}
               className="btn-primary btn-3d-press"
               style={{ fontSize: '0.8rem', padding: '0.6rem 1.25rem', gap: '0.4rem' }}
             >
               {/* Bootstrap Icon */}
               <i className="bi bi-download" style={{ fontSize: '0.85rem' }}></i>
               Resume
-            </a>
+            </button>
           </div>
 
           {/* Mobile Menu Toggle */}
@@ -119,15 +129,24 @@ export default function Navbar() {
                 </li>
               ))}
               <li>
-                <a href={PERSONAL.resumeUrl} download className="btn-primary w-full justify-center"
-                  style={{ fontSize: '0.85rem', padding: '0.75rem 1.5rem', marginTop: '0.5rem' }}>
-                  <i className="bi bi-download"></i> Download Resume
-                </a>
+                <button
+                  type="button"
+                  onClick={handleResumeClick}
+                  className="btn-primary w-full justify-center"
+                  style={{ fontSize: '0.85rem', padding: '0.75rem 1.5rem', marginTop: '0.5rem' }}
+                >
+                  <i className="bi bi-download"></i> Resume
+                </button>
               </li>
             </ul>
           </motion.div>
         )}
       </AnimatePresence>
     </motion.nav>
+
+    <AnimatePresence>
+      {resumeOpen && <ResumeModal onClose={() => setResumeOpen(false)} />}
+    </AnimatePresence>
+    </>
   );
 }

@@ -9,7 +9,7 @@ export const PERSONAL = {
   linkedin: 'https://www.linkedin.com/in/sakthi-paramesh-b-93643834a',
   instagram: 'https://instagram.com/itz.sxkthi',
   location: 'Cuddalore, Tamil Nadu',
-  resumeUrl: '/Sakthiparamesh_SD.pdf',
+  resumeUrl: '/Sakthi_Paramesh_B_Resume.pdf',
   college: 'Shree Venkateshwara Hi-Tech Engineering College',
   degree: 'B.E. Computer Science Engineering',
   graduationYear: '2027',
