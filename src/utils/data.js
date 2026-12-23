@@ -299,35 +299,43 @@ export const STATS = [
 export const QUOTES = [
   {
     id: 1,
+    quote: "First, solve the problem. Then, write the code.",
+    author: "John Johnson",
+    role: "Computer Science Pioneer",
+    badge: "Problem Solving",
+    accentColor: "#2563eb"
+  },
+  {
+    id: 2,
+    quote: "Talk is cheap. Show me the code.",
+    author: "Linus Torvalds",
+    role: "Creator of Linux & Git",
+    badge: "Build & Ship",
+    accentColor: "#16a34a"
+  },
+  {
+    id: 3,
+    quote: "Programs must be written for people to read, and only incidentally for machines to execute.",
+    author: "Harold Abelson",
+    role: "MIT Computer Scientist",
+    badge: "Clean Code",
+    accentColor: "#7c3aed"
+  },
+  {
+    id: 4,
     quote: "Simplicity is prerequisite for reliability. High-quality software is clear, robust, and engineered to solve meaningful human problems.",
     author: "Sakthi Paramesh B",
     role: "AI & Full Stack Developer",
     badge: "Personal Mindset",
-    accentColor: "#00CFFF"
+    accentColor: "#0284c7"
   },
   {
-    id: 2,
-    quote: "First, solve the problem. Then, write the code.",
-    author: "John Johnson",
-    role: "Computer Science Pioneer",
-    badge: "Engineering Philosophy",
-    accentColor: "#7C3AED"
-  },
-  {
-    id: 3,
-    quote: "Code is like humor. When you have to explain it, it's bad. Strive for self-documenting, elegant architecture.",
-    author: "Cory House",
-    role: "Software Architect",
-    badge: "Clean Code Principle",
-    accentColor: "#34D399"
-  },
-  {
-    id: 4,
+    id: 5,
     quote: "Artificial Intelligence is not magic — it's logic, mathematics, and human curiosity transformed into code that empowers society.",
     author: "Sakthi Paramesh B",
     role: "AI Developer",
     badge: "Tech Vision",
-    accentColor: "#F59E0B"
+    accentColor: "#059669"
   }
 ];
 
