@@ -63,6 +63,22 @@ export default function Skills() {
 
   return (
     <section id="skills" className="section relative overflow-hidden py-24">
+      {/* Background workspace illustration */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none select-none absolute inset-0 z-0 flex items-center justify-center overflow-hidden"
+      >
+        <img
+          src="/skills-bg.jpg"
+          alt=""
+          className="w-full max-w-5xl h-full object-contain opacity-[0.22] mix-blend-multiply"
+          style={{
+            WebkitMaskImage: 'radial-gradient(ellipse 88% 82% at 50% 50%, #000 62%, transparent 100%)',
+            maskImage: 'radial-gradient(ellipse 88% 82% at 50% 50%, #000 62%, transparent 100%)',
+          }}
+        />
+      </div>
+
       <div className="container relative z-10">
         
         {/* Simple Flat Header matching the reference */}
