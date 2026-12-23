@@ -48,7 +48,10 @@ function CseQuotesCard() {
             <span className="w-2.5 h-2.5 rounded-full bg-amber-400/80" />
             <span className="w-2.5 h-2.5 rounded-full bg-emerald-400/80" />
           </div>
-          <span className="ml-1.5 inline-flex items-center gap-1 text-[11px] font-mono font-semibold text-slate-500">
+          <span
+            className="ml-1.5 inline-flex items-center gap-1 text-[11px] font-semibold text-slate-500"
+            style={{ fontFamily: "'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" }}
+          >
             <FiTerminal size={12} className="text-blue-600" />
             cse_mindset.dev
           </span>
@@ -61,8 +64,9 @@ function CseQuotesCard() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 4 }}
             transition={{ duration: 0.2 }}
-            className="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-semibold uppercase tracking-wider"
+            className="px-2.5 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wider"
             style={{
+              fontFamily: "'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif",
               color: current.accentColor,
               backgroundColor: `${current.accentColor}14`,
               border: `1px solid ${current.accentColor}33`,
@@ -99,7 +103,10 @@ function CseQuotesCard() {
                 &rdquo;
               </span>
             </p>
-            <div className="text-xs font-mono text-slate-500">
+            <div
+              className="text-xs text-slate-500"
+              style={{ fontFamily: "'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" }}
+            >
               <span style={{ color: current.accentColor }}>//</span>{' '}
               <span className="font-semibold text-slate-700">{current.author}</span>
               <span className="text-slate-400"> — {current.role}</span>
@@ -161,10 +168,10 @@ export default function About() {
           initial={{ opacity: 0, y: 30 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6 }}
-          className="flex flex-col md:flex-row items-center gap-8 md:gap-14"
+          className="flex flex-col md:flex-row items-center gap-6 md:gap-4"
         >
           {/* Left - Text Content + Animated CSE Quotes */}
-          <div className="flex-1 flex flex-col gap-5 text-white/80 leading-relaxed text-[0.95rem] md:text-[1.05rem] text-justify">
+          <div className="flex-1 flex flex-col gap-5 text-white/80 leading-relaxed text-[0.95rem] md:text-[1.05rem] text-justify md:translate-x-14">
             <p>
               I&apos;m <strong className="text-white">Sakthi Paramesh B</strong> from Tamil Nadu — a passionate <strong className="text-white">B.E. Computer Science Engineering</strong> (2023–{PERSONAL.graduationYear}) at Shree Venkateshwara Hi-Tech Engineering College (Autonomous). I specialize in AI integration and Full-Stack development and enjoy building intelligent, scalable applications.
             </p>
@@ -179,7 +186,7 @@ export default function About() {
           </div>
 
           {/* Right - Standing Profile Cutout */}
-          <div className="flex-shrink-0 relative flex items-end justify-center md:w-72">
+          <div className="flex-shrink-0 relative flex items-end justify-center md:w-80 md:translate-x-12">
             {/* Green shadow coming from the right side near the shoes & cube */}
             <div
               className="absolute -bottom-2 -right-6 w-72 h-14 rounded-full pointer-events-none"
@@ -199,7 +206,7 @@ export default function About() {
               }}
             />
 
-            {/* 3D Studio Cube near the right shoe */}
+            {/* 3D Studio Cubes near the right shoe (bottom green cube + top yellow-shadow cube) */}
             <svg
               viewBox="0 0 80 76"
               aria-hidden="true"
@@ -220,10 +227,38 @@ export default function About() {
               </defs>
             </svg>
 
+            {/* Stacked upper 3D Cube with yellow shadow */}
+            <div
+              className="absolute bottom-[40px] right-2 sm:right-3 w-12 h-12 rounded-full pointer-events-none z-0"
+              style={{
+                background: 'radial-gradient(circle, rgba(250, 204, 21, 0.38) 0%, rgba(250, 204, 21, 0) 72%)',
+                filter: 'blur(6px)',
+              }}
+            />
+            <svg
+              viewBox="0 0 80 76"
+              aria-hidden="true"
+              className="absolute bottom-[40px] right-3 sm:right-4 w-12 h-12 pointer-events-none z-0"
+              style={{ filter: 'drop-shadow(-6px 8px 12px rgba(234, 179, 8, 0.5))' }}
+            >
+              {/* Top face */}
+              <polygon points="40,6 74,22 40,38 6,22" fill="#fefce8" stroke="#fde047" strokeWidth="1" />
+              {/* Left face */}
+              <polygon points="6,22 40,38 40,70 6,54" fill="#fef08a" stroke="#facc15" strokeWidth="1" />
+              {/* Right face with warm yellow studio tint */}
+              <polygon points="40,38 74,22 74,54 40,70" fill="url(#cubeYellowFace)" stroke="#eab308" strokeWidth="1" />
+              <defs>
+                <linearGradient id="cubeYellowFace" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stopColor="#fef08a" />
+                  <stop offset="100%" stopColor="#facc15" />
+                </linearGradient>
+              </defs>
+            </svg>
+
             <img
               src="/standing-profile.png"
               alt="Sakthi Paramesh B"
-              className="relative z-10 h-[400px] sm:h-[450px] md:h-[500px] w-auto object-contain select-none hover:scale-[1.02] transition-transform duration-500"
+              className="relative z-10 h-[440px] sm:h-[500px] md:h-[560px] w-auto object-contain select-none hover:scale-[1.02] transition-transform duration-500"
               style={{
                 filter:
                   'drop-shadow(10px 8px 16px rgba(34, 197, 94, 0.28)) drop-shadow(0 10px 16px rgba(15, 23, 42, 0.14))',

@@ -76,7 +76,7 @@ export default function Navbar() {
           </ul>
 
           {/* CTA */}
-          <div className="hidden lg:flex items-center gap-3">
+          <div className="hidden lg:flex items-center gap-3 lg:mr-[76px]">
             <button
               type="button"
               onClick={handleResumeClick}
