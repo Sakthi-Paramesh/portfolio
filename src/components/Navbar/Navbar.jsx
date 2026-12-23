@@ -51,10 +51,23 @@ export default function Navbar() {
                 />
               </div>
             </div>
-            <span className="hidden sm:block font-extrabold"
-              style={{ fontSize: '1.05rem', fontFamily: "'Poppins', sans-serif", letterSpacing: '0.05em', textTransform: 'uppercase', color: '#000000' }}>
-              SAKTHI PARAMESH B
-            </span>
+            <div className="hidden sm:flex flex-col leading-tight">
+              <span className="font-extrabold"
+                style={{ fontSize: '1.05rem', fontFamily: "'Poppins', sans-serif", letterSpacing: '0.05em', textTransform: 'uppercase', color: '#000000' }}>
+                SAKTHI PARAMESH B
+              </span>
+              <span
+                style={{
+                  fontSize: '15px',
+                  fontFamily: "'Poppins', sans-serif",
+                  fontWeight: 400,
+                  color: '#495057',
+                  marginTop: '2px',
+                }}
+              >
+                An Engineer 🎓
+              </span>
+            </div>
           </Link>
 
           {/* Desktop Links */}
